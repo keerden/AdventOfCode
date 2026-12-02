@@ -1,6 +1,10 @@
 #ifndef _UTIL_H
 #define _UTIL_H
-#include <bits/stdc++.h>
+#include <cstddef>
+#include <functional>
+#include <iostream>
+#include <string>
+#include <vector>
 
 class Stringlist {
   public:

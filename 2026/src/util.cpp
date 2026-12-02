@@ -1,6 +1,9 @@
 #include "util.h"
 
-#include <bits/stdc++.h>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 bool Stringlist::fromFile(std::string filename) {
   std::ifstream file;

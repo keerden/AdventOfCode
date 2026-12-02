@@ -1,10 +1,13 @@
-#include <bits/stdc++.h>
+#include <cstdlib>
+#include <iostream>
+#include <string>
+#include <vector>
 
 #include "solutions.h"
 
 using solution_t = void (*)(int, bool, std::string);
 
-std::vector<solution_t> solutions = {day1};
+std::vector<solution_t> solutions = {day1, day2};
 
 void printUsage(char *name) {
   std::cout << "Usage " << name << " daynr [[part = 1] [file = input/day[nr].txt]]\n";

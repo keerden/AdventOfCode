@@ -1,6 +1,6 @@
 #ifndef _SOLUTIONS_H
 #define _SOLUTIONS_H
-#include <bits/stdc++.h>
+#include <string>
 #include "util.h"
 
 void day1(int part, bool test, std::string filename);
