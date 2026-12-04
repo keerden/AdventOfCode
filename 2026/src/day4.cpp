@@ -35,8 +35,8 @@ bool check(const std::string &barcode, int size){
     return true;
 }
 
-int solve(const std::string &barcode){
-    for(size_t i = 1; i <= barcode.length(); i++){
+int solve(const std::string &barcode, int minlen = 1){
+    for(size_t i = minlen; i <= barcode.length(); i++){
         if(check(barcode, i))
             return i;
 
@@ -60,24 +60,48 @@ int day4_1(const Stringlist &input) {
     return result;
 }
 int day4_2(const Stringlist &input) {
-    return 0;
+    int max = 0;
+    std::string total{};
+
+    for(auto barcode : input){
+        max = std::max(max, solve(barcode));
+        total.append(barcode);
+    }
+
+    return solve(total, max);
 }
 
 void day4(int part, bool test, std::string filename) {
     Stringlist slist;
-    slist.fromString(
-        "rgbrgbrgbr\n"
-        "?rv\n"
-        "o??v???y\n"
-        "??bg?v??\n"
-        "??b?????\n"
-        "???"
-    );
     if (test) {
         if (part == 1) {
+            slist.fromString(
+                "rgbrgbrgbr\n"
+                "?rv\n"
+                "o??v???y\n"
+                "??bg?v??\n"
+                "??b?????\n"
+                "???"
+            );
             runTest(day4_1(slist), 16);
         } else {
-            runTest(day4_2(slist), 0);
+            slist.fromString(
+                "rro??\n"
+                "?g\n"
+                "?g???\n"
+                "??r?????\n"
+                "??g?\n"
+                "??\n"
+                "yy?v?o\n"
+                "???v\n"
+                "b?g??\n"
+                "?y??v?or\n"
+                "????r?o\n"
+                "??\n"
+                "?????\n"
+                "?r??v?r"
+            );
+            runTest(day4_2(slist), 16);
         }
     } else {
         if (slist.fromFile(filename)) {
