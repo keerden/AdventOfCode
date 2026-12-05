@@ -183,7 +183,32 @@ int day5_1(const Stringlist &input) {
     return sum;
 }
 int day5_2(const Stringlist &input) {
-    return 0;
+    std::vector<std::unique_ptr<Button>> buttons = getButtons(input.get(0));
+    std::unordered_set<int> results{0};
+    std::stack<int> presses;
+
+    presses.push(0);
+
+
+
+    while (!presses.empty()) {
+        int current = presses.top();
+        presses.pop();
+        for(auto &btn : buttons){
+            int newDisplay = btn->press(current);
+            if(newDisplay < 10000 && !results.contains(newDisplay)){
+                results.emplace(newDisplay);
+                presses.push(newDisplay);
+            }
+        }
+    }
+
+    int sum = 0;
+    for(int result : results){
+        sum += result;
+    }
+
+    return sum;
 }
 
 void day5(int part, bool test, std::string filename) {
@@ -194,7 +219,7 @@ void day5(int part, bool test, std::string filename) {
             runTest(day5_1(slist), 4268);
         } else {
             slist.fromString("[9] [*9] [/2] [1->9] [oct] [bksp]");
-            runTest(day5_2(slist), 16);
+            runTest(day5_2(slist), 35332647);
         }
     } else {
         if (slist.fromFile(filename)) {
