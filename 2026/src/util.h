@@ -60,6 +60,10 @@ class Position2D {
     Position2D operator-(const Position2D &rhs) const {
         return Position2D(x - rhs.x, y - rhs.y);
     }
+
+    Position2D transpose() const {
+        return Position2D(y, x);
+    }
 };
 
 namespace std {
